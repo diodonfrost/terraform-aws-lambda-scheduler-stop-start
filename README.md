@@ -149,6 +149,8 @@ No modules.
 | <a name="input_dry_run"></a> [dry\_run](#input\_dry\_run) | Enable dry-run mode. When true, the Lambda will log actions without actually stopping or starting resources. | `bool` | `false` | no |
 | <a name="input_ec2_schedule"></a> [ec2\_schedule](#input\_ec2\_schedule) | Enable scheduling on ec2 resources | `bool` | `false` | no |
 | <a name="input_ecs_schedule"></a> [ecs\_schedule](#input\_ecs\_schedule) | Enable scheduling on ecs services | `bool` | `false` | no |
+| <a name="input_instance_waiter_delay"></a> [instance\_waiter\_delay](#input\_instance\_waiter\_delay) | Seconds between two checks while waiting for autoscaling instances to be running after a start. instance\_waiter\_delay x instance\_waiter\_max\_attempts must stay below the lambda timeout (600 seconds) | `number` | `15` | no |
+| <a name="input_instance_waiter_max_attempts"></a> [instance\_waiter\_max\_attempts](#input\_instance\_waiter\_max\_attempts) | Maximum number of checks while waiting for autoscaling instances to be running after a start. instance\_waiter\_delay x instance\_waiter\_max\_attempts must stay below the lambda timeout (600 seconds) | `number` | `15` | no |
 | <a name="input_kms_key_arn"></a> [kms\_key\_arn](#input\_kms\_key\_arn) | The ARN for the KMS encryption key. If this configuration is not provided when environment variables are in use, AWS Lambda uses a default service key. | `string` | `null` | no |
 | <a name="input_name"></a> [name](#input\_name) | Define name to use for lambda function, cloudwatch event and iam role | `string` | n/a | yes |
 | <a name="input_rds_schedule"></a> [rds\_schedule](#input\_rds\_schedule) | Enable scheduling on rds resources | `bool` | `false` | no |

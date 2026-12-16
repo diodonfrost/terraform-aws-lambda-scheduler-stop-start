@@ -137,6 +137,28 @@ variable "apprunner_schedule" {
   default     = false
 }
 
+variable "instance_waiter_delay" {
+  description = "Seconds between two checks while waiting for autoscaling instances to be running after a start. instance_waiter_delay x instance_waiter_max_attempts must stay below the lambda timeout (600 seconds)"
+  type        = number
+  default     = 15
+
+  validation {
+    condition     = var.instance_waiter_delay >= 1 && floor(var.instance_waiter_delay) == var.instance_waiter_delay
+    error_message = "instance_waiter_delay must be a positive integer."
+  }
+}
+
+variable "instance_waiter_max_attempts" {
+  description = "Maximum number of checks while waiting for autoscaling instances to be running after a start. instance_waiter_delay x instance_waiter_max_attempts must stay below the lambda timeout (600 seconds)"
+  type        = number
+  default     = 15
+
+  validation {
+    condition     = var.instance_waiter_max_attempts >= 1 && floor(var.instance_waiter_max_attempts) == var.instance_waiter_max_attempts
+    error_message = "instance_waiter_max_attempts must be a positive integer."
+  }
+}
+
 variable "dry_run" {
   description = "Enable dry-run mode. When true, the Lambda will log actions without actually stopping or starting resources."
   type        = bool

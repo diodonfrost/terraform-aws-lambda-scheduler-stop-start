@@ -36,6 +36,8 @@ resource "aws_lambda_function" "this" {
       TRANSFER_SCHEDULE               = tostring(var.transfer_schedule)
       SCHEDULER_EXCLUDED_DATES        = jsonencode(var.scheduler_excluded_dates)
       DRY_RUN                         = tostring(var.dry_run)
+      INSTANCE_WAITER_DELAY           = tostring(var.instance_waiter_delay)
+      INSTANCE_WAITER_MAX_ATTEMPTS    = tostring(var.instance_waiter_max_attempts)
     }
   }
 
