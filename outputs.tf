@@ -8,6 +8,11 @@ output "lambda_iam_role_name" {
   value       = var.custom_iam_role_arn == null ? aws_iam_role.this[0].name : split("/", var.custom_iam_role_arn)[1]
 }
 
+output "scheduler_iam_role_arn" {
+  description = "The ARN of the IAM role used by EventBridge Scheduler to invoke the Lambda function"
+  value       = var.custom_scheduler_iam_role_arn == null ? aws_iam_role.scheduler_lambda[0].arn : var.custom_scheduler_iam_role_arn
+}
+
 output "scheduler_lambda_arn" {
   description = "The ARN of the Lambda function"
   value       = aws_lambda_function.this.arn

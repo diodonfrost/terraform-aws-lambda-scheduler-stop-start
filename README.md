@@ -82,7 +82,7 @@ module "start_ec2_instance" {
 
 | Name | Version |
 |------|---------|
-| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.0 |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.1 |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.8 |
 | <a name="requirement_archive"></a> [archive](#requirement\_archive) | 2.7.1 |
 | <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 5.94.1 |
@@ -145,6 +145,7 @@ No modules.
 | <a name="input_cloudwatch_alarm_schedule"></a> [cloudwatch\_alarm\_schedule](#input\_cloudwatch\_alarm\_schedule) | Enable scheduleding on cloudwatch alarm resources | `bool` | `false` | no |
 | <a name="input_cloudwatch_log_retention"></a> [cloudwatch\_log\_retention](#input\_cloudwatch\_log\_retention) | Cloudwatch log retention in days | `number` | `14` | no |
 | <a name="input_custom_iam_role_arn"></a> [custom\_iam\_role\_arn](#input\_custom\_iam\_role\_arn) | Custom IAM role arn for the scheduling lambda | `string` | `null` | no |
+| <a name="input_custom_scheduler_iam_role_arn"></a> [custom\_scheduler\_iam\_role\_arn](#input\_custom\_scheduler\_iam\_role\_arn) | Custom IAM role arn used by EventBridge Scheduler to invoke the lambda. The role must trust scheduler.amazonaws.com and allow lambda:InvokeFunction on the scheduler lambda. The ARN must be known at plan time, build it from the role name if the role is created in the same configuration | `string` | `null` | no |
 | <a name="input_documentdb_schedule"></a> [documentdb\_schedule](#input\_documentdb\_schedule) | Enable scheduling on documentdb resources | `bool` | `false` | no |
 | <a name="input_dry_run"></a> [dry\_run](#input\_dry\_run) | Enable dry-run mode. When true, the Lambda will log actions without actually stopping or starting resources. | `bool` | `false` | no |
 | <a name="input_ec2_schedule"></a> [ec2\_schedule](#input\_ec2\_schedule) | Enable scheduling on ec2 resources | `bool` | `false` | no |
@@ -172,6 +173,7 @@ No modules.
 | <a name="output_lambda_iam_role_arn"></a> [lambda\_iam\_role\_arn](#output\_lambda\_iam\_role\_arn) | The ARN of the IAM role used by Lambda function |
 | <a name="output_lambda_iam_role_name"></a> [lambda\_iam\_role\_name](#output\_lambda\_iam\_role\_name) | The name of the IAM role used by Lambda function |
 | <a name="output_scheduler_expression"></a> [scheduler\_expression](#output\_scheduler\_expression) | The expression of the scheduler |
+| <a name="output_scheduler_iam_role_arn"></a> [scheduler\_iam\_role\_arn](#output\_scheduler\_iam\_role\_arn) | The ARN of the IAM role used by EventBridge Scheduler to invoke the Lambda function |
 | <a name="output_scheduler_lambda_arn"></a> [scheduler\_lambda\_arn](#output\_scheduler\_lambda\_arn) | The ARN of the Lambda function |
 | <a name="output_scheduler_lambda_function_last_modified"></a> [scheduler\_lambda\_function\_last\_modified](#output\_scheduler\_lambda\_function\_last\_modified) | The date Lambda function was last modified |
 | <a name="output_scheduler_lambda_function_version"></a> [scheduler\_lambda\_function\_version](#output\_scheduler\_lambda\_function\_version) | Latest published version of your Lambda function |

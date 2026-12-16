@@ -56,6 +56,6 @@ resource "aws_scheduler_schedule" "this" {
 
   target {
     arn      = aws_lambda_function.this.arn
-    role_arn = aws_iam_role.scheduler_lambda.arn
+    role_arn = var.custom_scheduler_iam_role_arn == null ? aws_iam_role.scheduler_lambda[0].arn : var.custom_scheduler_iam_role_arn
   }
 }

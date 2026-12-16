@@ -210,6 +210,7 @@ locals {
 }
 
 resource "aws_iam_role" "scheduler_lambda" {
+  count              = var.custom_scheduler_iam_role_arn == null ? 1 : 0
   name               = "${var.name}-scheduler-lambda-role"
   description        = "Allows scheduler to invoke ${var.name} lambda function"
   assume_role_policy = data.aws_iam_policy_document.scheduler_assume_role_policy.json
@@ -217,8 +218,9 @@ resource "aws_iam_role" "scheduler_lambda" {
 }
 
 resource "aws_iam_role_policy_attachment" "scheduler_lambda" {
-  role       = aws_iam_role.scheduler_lambda.name
-  policy_arn = aws_iam_policy.scheduler_lambda.arn
+  count      = var.custom_scheduler_iam_role_arn == null ? 1 : 0
+  role       = aws_iam_role.scheduler_lambda[0].name
+  policy_arn = aws_iam_policy.scheduler_lambda[0].arn
 }
 
 data "aws_iam_policy_document" "scheduler_assume_role_policy" {
@@ -233,7 +235,8 @@ data "aws_iam_policy_document" "scheduler_assume_role_policy" {
 }
 
 resource "aws_iam_policy" "scheduler_lambda" {
-  name = "${var.name}-Scheduler-Lambda-Policy"
+  count = var.custom_scheduler_iam_role_arn == null ? 1 : 0
+  name  = "${var.name}-Scheduler-Lambda-Policy"
 
   policy = jsonencode({
     Version = "2012-10-17"
@@ -291,4 +294,19 @@ data "aws_iam_policy_document" "apprunner_scheduler" {
       "*",
     ]
   }
+}
+
+moved {
+  from = aws_iam_role.scheduler_lambda
+  to   = aws_iam_role.scheduler_lambda[0]
+}
+
+moved {
+  from = aws_iam_role_policy_attachment.scheduler_lambda
+  to   = aws_iam_role_policy_attachment.scheduler_lambda[0]
+}
+
+moved {
+  from = aws_iam_policy.scheduler_lambda
+  to   = aws_iam_policy.scheduler_lambda[0]
 }

@@ -36,6 +36,12 @@ variable "custom_iam_role_arn" {
   default     = null
 }
 
+variable "custom_scheduler_iam_role_arn" {
+  description = "Custom IAM role arn used by EventBridge Scheduler to invoke the lambda. The role must trust scheduler.amazonaws.com and allow lambda:InvokeFunction on the scheduler lambda. The ARN must be known at plan time, build it from the role name if the role is created in the same configuration"
+  type        = string
+  default     = null
+}
+
 variable "kms_key_arn" {
   description = "The ARN for the KMS encryption key. If this configuration is not provided when environment variables are in use, AWS Lambda uses a default service key."
   type        = string
