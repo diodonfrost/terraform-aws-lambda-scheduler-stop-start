@@ -6,6 +6,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.6.0] - 2026-12-16
+### Features
+
+* **iam:** add custom_scheduler_iam_role_arn variable to use a custom IAM role for EventBridge Scheduler, Terraform >= 1.1 is now required ([1dbfcc5](https://github.com/diodonfrost/terraform-aws-lambda-scheduler-stop-start/commit/1dbfcc5))
+* **autoscaling:** add instance_waiter_delay and instance_waiter_max_attempts variables to configure the wait for autoscaling instances after a start ([f74eaa5](https://github.com/diodonfrost/terraform-aws-lambda-scheduler-stop-start/commit/f74eaa5))
+
+### Bug Fixes
+
+* **autoscaling:** log instances that are not running instead of failing when the waiter exceeds max attempts ([f74eaa5](https://github.com/diodonfrost/terraform-aws-lambda-scheduler-stop-start/commit/f74eaa5))
+* **iam:** grant ec2:DescribeInstances to the autoscaling scheduler and remove the invalid ec2:TerminateSpotInstances action ([13a964e](https://github.com/diodonfrost/terraform-aws-lambda-scheduler-stop-start/commit/13a964e))
+
 ## [4.5.0] - 2026-02-09
 ### Features
 
@@ -380,7 +391,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - rds instances support with scheduler
 - rds clusters support with scheduler
 
-[Unreleased]: https://github.com/diodonfrost/terraform-aws-lambda-scheduler-stop-start/compare/4.5.0...HEAD
+[Unreleased]: https://github.com/diodonfrost/terraform-aws-lambda-scheduler-stop-start/compare/4.6.0...HEAD
+[4.6.0]: https://github.com/diodonfrost/terraform-aws-lambda-scheduler-stop-start/compare/4.5.0...4.6.0
 [4.5.0]: https://github.com/diodonfrost/terraform-aws-lambda-scheduler-stop-start/compare/4.4.0...4.5.0
 [4.4.0]: https://github.com/diodonfrost/terraform-aws-lambda-scheduler-stop-start/compare/4.3.0...4.4.0
 [4.3.0]: https://github.com/diodonfrost/terraform-aws-lambda-scheduler-stop-start/compare/4.2.0...4.3.0
