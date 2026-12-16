@@ -35,29 +35,10 @@ data "aws_iam_policy_document" "autoscaling_group_scheduler" {
       "autoscaling:UpdateAutoScalingGroup",
       "autoscaling:DescribeAutoScalingInstances",
       "autoscaling:TerminateInstanceInAutoScalingGroup",
+      "ec2:DescribeInstances",
       "ec2:StopInstances",
       "ec2:StartInstances",
       "ec2:TerminateInstances",
-    ]
-
-    resources = [
-      "*",
-    ]
-  }
-}
-
-resource "aws_iam_role_policy" "spot_instance_scheduler" {
-  count  = var.custom_iam_role_arn == null && var.ec2_schedule == true ? 1 : 0
-  name   = "${var.name}-spot-custom-policy-scheduler"
-  role   = aws_iam_role.this[0].id
-  policy = data.aws_iam_policy_document.spot_instance_scheduler.json
-}
-
-data "aws_iam_policy_document" "spot_instance_scheduler" {
-  statement {
-    actions = [
-      "ec2:DescribeInstances",
-      "ec2:TerminateSpotInstances",
     ]
 
     resources = [
@@ -76,6 +57,7 @@ resource "aws_iam_role_policy" "instance_scheduler" {
 data "aws_iam_policy_document" "instance_scheduler" {
   statement {
     actions = [
+      "ec2:DescribeInstances",
       "ec2:StopInstances",
       "ec2:StartInstances",
       "autoscaling:DescribeAutoScalingInstances",
